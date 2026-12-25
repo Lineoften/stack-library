@@ -1,0 +1,5 @@
+# Links the weekly check skips. One pattern per line; say why above each.
+# ltx.io works in a browser but fails the checker's HTTP/2 connection.
+^https://ltx\.io/
+# The K2 Horizon card links this page to show it does not exist.
+^https://ollama\.com/library/k2-horizon$

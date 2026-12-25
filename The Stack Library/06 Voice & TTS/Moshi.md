@@ -5,7 +5,7 @@ title: "Moshi"
 description: "Kyutai's open speech-to-speech model: you talk, it listens and answers out loud at the same time, in real time, on your own computer."
 resource: https://github.com/kyutai-labs/moshi
 name: Moshi
-homepage: https://moshi.chat
+homepage: https://kyutai.org
 repo: https://github.com/kyutai-labs/moshi
 license: "CC-BY-4.0 (weights); MIT (Python code and web client) and Apache-2.0 (Rust backend)"
 platforms: ["macOS (Apple Silicon, via MLX)", "Linux (NVIDIA)"]
@@ -38,7 +38,7 @@ capabilities: []
 
 **What it saves.** CC-BY-4.0 weights allow commercial use with credit to Kyutai, with no per-minute fee.
 
-**Your files.** The MLX version runs fully on your computer. The live demo at moshi.chat is Kyutai's hosted service.
+**Your files.** The MLX version runs fully on your computer. Kyutai's hosted demo site is not reliably online, so plan to run Moshi yourself.
 
 ---
 
@@ -163,5 +163,5 @@ Wear headphones. With a speaker, the microphone hears Moshi and it starts answer
 - **FAQ:** https://github.com/kyutai-labs/moshi/blob/main/FAQ.md
 - **Paper:** https://arxiv.org/abs/2410.00037
 - **Models:** https://huggingface.co/collections/kyutai/moshi-v01-release-66eaeaf3302bef6bd9ad7acd
-- **Live demo:** https://moshi.chat
+- **Kyutai:** https://kyutai.org
 - **Fine-tuning:** https://github.com/kyutai-labs/moshi-finetune

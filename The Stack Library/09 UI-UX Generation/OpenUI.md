@@ -182,5 +182,4 @@ The Weights & Biases team built this as a research project, not a product - rele
 ## Resources
 
 - **Repo:** https://github.com/wandb/openui
-- **Live demo:** https://openui.fly.dev (still linked from the README, but did not load on 2026-11-10)
 - **Issues / discussions:** https://github.com/wandb/openui/issues

@@ -1,0 +1,26 @@
+# On a tag like v0.17.0: build the zip and publish the release. Stops if the version line differs from the tag.
+name: Release
+on:
+  push:
+    tags: ["v*.*.*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the zip
+        id: build
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          scripts/build_zip.sh "$version"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.build.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/stack-library-$VERSION.zip" \
+            --title "The Stack Library $VERSION" \
+            --notes "Download stack-library-$VERSION.zip, unzip it and open READ ME FIRST.md. See \"00 Latest additions\" for what changed."

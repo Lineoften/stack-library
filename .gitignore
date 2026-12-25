@@ -1,0 +1,5 @@
+.DS_Store
+.obsidian/workspace*.json
+.trash/
+dist/
+lychee-out.md

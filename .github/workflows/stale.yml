@@ -1,0 +1,31 @@
+# Monthly list of cards whose last-reviewed date is over 90 days old, in one issue labelled "stale".
+name: Stale cards
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # 1st of each month, 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List stale cards
+        run: python3 scripts/stale_check.py 90 > stale.md && cat stale.md
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create stale --color fbca04 --force
+          number=$(gh issue list --label stale --state open --json number --jq '.[0].number')
+          if grep -q "Nothing is stale." stale.md; then
+            [ -n "$number" ] && gh issue close "$number" --comment "Every card was reviewed in the last 90 days."
+            exit 0
+          fi
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file stale.md
+          else
+            gh issue create --title "Cards to review" --label stale --body-file stale.md
+          fi

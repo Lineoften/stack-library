@@ -33,4 +33,4 @@ Tools change quickly. Each page gives the date it was last reviewed; check the t
 The words in The Stack Library are free to use, share and adapt with credit, under CC BY-SA 4.0 (see LICENSE). Each tool
 has its own licence, set by its makers.
 
-Version 0.17.0. Made by Line of Ten, https://lineoften.com
+Version 0.17.1. Made by Line of Ten, https://lineoften.com

@@ -40,6 +40,15 @@ jobs:
           else
             gh issue create --title "Broken links" --label broken-links --body-file lychee-out.md
           fi
+      - name: Close the issue when every link works
+        if: steps.lychee.outputs.exit_code == 0 && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --label broken-links --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "Every link works again."
+          fi
       - name: Fail the pull request check
         if: steps.lychee.outputs.exit_code != 0 && github.event_name == 'pull_request'
         run: cat lychee-out.md && exit 1

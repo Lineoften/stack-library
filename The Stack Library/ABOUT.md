@@ -29,11 +29,11 @@ For most studios and teams, the right answer is **both** - frontier cloud models
 
 ## Why now
 
-Three things changed in 2024-2026 that made local AI viable for production work:
+Three things changed in the last two years that made local AI good enough for real work:
 
-1. **Models got small enough to matter.** Llama 3.2 3B, Qwen 2.5, Phi-4 - these run on a laptop and they're actually useful. Two years ago, useful meant 70B parameters and a server rack.
-2. **Apple Silicon caught up.** A MacBook with 32GB of unified memory can now run models that previously required a dedicated GPU. MLX makes it fast. Ollama makes it easy.
-3. **The tooling matured.** ComfyUI for images, WhisperX for transcription, Kokoro for voice, Pi for code - the open source stack has filled in. Every category in this Stack Library has at least one tool that's production-ready.
+1. **Models got small enough to matter.** Gemma 4, Qwen and gpt-oss run on an ordinary computer and do real work: writing, coding, reading images, using tools. Not long ago, useful meant 70B parameters and a server rack.
+2. **Ordinary computers caught up.** A computer with 32 GB of shared memory, or a PC with a mid-range graphics card, now runs models that once needed a dedicated server. Quantized builds make them smaller, and LM Studio and Ollama make them easy to run.
+3. **The tooling matured.** ComfyUI for images, WhisperX for transcription, Kokoro for voice, Pi for code - the open source stack has filled in. Most categories in the Stack Library have at least one tool we have tested and recommend; the others say so plainly.
 
 The window for local-first AI is open. The Stack Library is our attempt to make that window obvious to anyone who wants to run AI on their own computer.
 
@@ -60,9 +60,9 @@ We curate. We pick. We say "skip this one." That's the value.
 
 | | HuggingFace | Awesome lists | The Stack Library |
 |---|---|---|---|
-| Coverage | Exhaustive | Variable | Curated (5-6 per category) |
+| Coverage | Exhaustive | Variable | Curated (a few picks per category) |
 | Opinion | None | Sometimes | Always |
-| Install instructions | None | Rarely | Tri-platform, every deep note |
+| Install instructions | None | Rarely | macOS, Windows and Linux, wherever the tool runs |
 
 
 ---
@@ -71,15 +71,17 @@ We curate. We pick. We say "skip this one." That's the value.
 
 We're strict. "Open source" means the project has a real OSS license (MIT, Apache 2.0, GPL, CC, etc.) and the code is publicly inspectable.
 
-Some tools we love (LM Studio, Cursor) are *free* but not open source. They appear in overview tables for completeness, but they don't get the "Line of Ten pick" status. LM Studio is the one exception: it is our pick for a local model server, so it has a card and is a Line of Ten pick, marked as free but closed. The Stack Library is biased toward genuine openness.
+Some good tools (LM Studio, Cursor) are free, or free to start, but not open source. They appear in overview tables for completeness, but they don't get the "Line of Ten pick" status. LM Studio is the one exception: it is our pick for a local model server, so it has a card and is a Line of Ten pick, marked as free but closed. The Stack Library is biased toward genuine openness.
 
 ---
 
 ## What "local" means here
 
-Runs on a personal computer (laptop or desktop) without sending your data to a third party. Some tools have optional cloud features - that's fine, as long as the core works locally.
+Runs on hardware you control, without sending your data to an AI company. Some tools have optional cloud features - that's fine, as long as the core works without them.
 
-GPU servers in your basement count as local. Renting an H100 in the cloud does not.
+- **Your own computer** (laptop, desktop, or a server you own) is local, and the most private.
+- **A server you rent and run yourself** (a VPS or a rented GPU) counts as self-hosted. It runs the same open tools and nothing goes to a model vendor, but the hosting company owns the machine, you pay every month, and it needs the internet.
+- **Using a company's AI through its app or API** does not count.
 
 ---
 
